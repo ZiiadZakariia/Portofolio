@@ -511,6 +511,110 @@
             outline-offset: -3px;
         }
 
+        /* BRANDS STRIP */
+        .brands-section {
+            max-width: var(--maxw);
+            margin: 40px auto 0;
+            padding: 0 20px;
+        }
+
+        .brands-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brands-header .section-label {
+            margin-bottom: 10px;
+        }
+
+        .brands-header h2 {
+            font-size: 32px;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .brands-header h2 .accent-serif {
+            font-family: 'Instrument Serif', serif;
+            font-style: italic;
+            font-weight: 400;
+            color: var(--accent);
+        }
+
+        .brands-marquee {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 26px 0;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+        }
+
+        .brands-track {
+            display: flex;
+            width: max-content;
+            animation: brandsScroll 32s linear infinite;
+        }
+
+        .brands-marquee:hover .brands-track {
+            animation-play-state: paused;
+        }
+
+        .brands-row {
+            display: flex;
+            align-items: center;
+            gap: 64px;
+            padding-right: 64px;
+        }
+
+        @keyframes brandsScroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 40px;
+            flex-shrink: 0;
+            filter: grayscale(1);
+            opacity: 0.6;
+            transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .brand-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .brand-logo img {
+            display: block;
+            height: 30px;
+            width: auto;
+        }
+
+        .brand-logo img.sym { height: 30px; width: 30px; }
+        .brand-logo img.rounded { border-radius: 7px; }
+        .brand-logo img.word.dji { height: 34px; width: 34px; transform: scale(1.6); }
+        .brand-logo img.word.sony { height: 34px; width: 34px; transform: scale(2.6); margin: 0 26px; }
+        .brand-logo img.word.samsung { height: 34px; width: 34px; transform: scale(3.6); margin: 0 40px; }
+        .brand-logo img.word.cmf { height: 48px; filter: brightness(0); }
+        .brand-logo img.word.infinix { height: 24px; width: 110px; }
+
+        .brand-logo span {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #111;
+            white-space: nowrap;
+        }
+
         /* INTRO VIDEO SECTION */
         .intro-section {
             max-width: var(--maxw);
@@ -1375,8 +1479,16 @@
             }
         }
 
+        @media (max-width: 768px) {
+            .brands-header h2 { font-size: 24px; }
+            .brands-marquee { padding: 20px 0; }
+            .brands-row { gap: 44px; padding-right: 44px; }
+            .brands-track { animation-duration: 24s; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .preview-card { animation: none; }
+            .brands-track { animation: none; }
         }
     </style>
 </head>
@@ -1448,6 +1560,38 @@
                 <div class="preview-card" data-yt="nrMSSTsaBNg" data-title="Nintendo Switch"></div>
                 <div class="preview-card" data-yt="iU4IHA8dwns" data-title="Samsung Galaxy S26 Ultra"></div>
                 <div class="preview-card" data-yt="ltSn2qwkBBc" data-title="DJI Osmo Pocket 3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRANDS STRIP -->
+    <section class="brands-section" aria-labelledby="brands-title">
+        <div class="brands-header">
+            <span class="section-label">Brands In My Edits</span>
+            <h2 id="brands-title">Reels featuring the <span class="accent-serif">biggest names</span> in tech</h2>
+        </div>
+        <div class="brands-marquee">
+            <div class="brands-track">
+                <div class="brands-row">
+                    <div class="brand-logo"><img src="assets/logos/playstation.svg" alt="PlayStation" class="sym"><span>PlayStation 5</span></div>
+                    <div class="brand-logo"><img src="assets/logos/dji.svg" alt="DJI" class="word dji"></div>
+                    <div class="brand-logo"><img src="assets/logos/nintendo-switch.svg" alt="Nintendo Switch" class="sym rounded"><span>Nintendo Switch</span></div>
+                    <div class="brand-logo"><img src="assets/logos/samsung.svg" alt="Samsung" class="word samsung"></div>
+                    <div class="brand-logo"><img src="assets/logos/cmf.svg" alt="CMF by Nothing" class="word cmf"></div>
+                    <div class="brand-logo"><img src="assets/logos/sony.svg" alt="Sony" class="word sony"></div>
+                    <div class="brand-logo"><img src="assets/logos/huawei.svg" alt="Huawei" class="sym"><span>HUAWEI</span></div>
+                    <div class="brand-logo"><img src="assets/logos/infinix.svg" alt="Infinix" class="word infinix"></div>
+                </div>
+                <div class="brands-row" aria-hidden="true">
+                    <div class="brand-logo"><img src="assets/logos/playstation.svg" alt="" class="sym"><span>PlayStation 5</span></div>
+                    <div class="brand-logo"><img src="assets/logos/dji.svg" alt="" class="word dji"></div>
+                    <div class="brand-logo"><img src="assets/logos/nintendo-switch.svg" alt="" class="sym rounded"><span>Nintendo Switch</span></div>
+                    <div class="brand-logo"><img src="assets/logos/samsung.svg" alt="" class="word samsung"></div>
+                    <div class="brand-logo"><img src="assets/logos/cmf.svg" alt="" class="word cmf"></div>
+                    <div class="brand-logo"><img src="assets/logos/sony.svg" alt="" class="word sony"></div>
+                    <div class="brand-logo"><img src="assets/logos/huawei.svg" alt="" class="sym"><span>HUAWEI</span></div>
+                    <div class="brand-logo"><img src="assets/logos/infinix.svg" alt="" class="word infinix"></div>
+                </div>
             </div>
         </div>
     </section>
