@@ -3,14 +3,26 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Ziiad Zakariia — Video Editor & AI Content Creator</title>
-    
+
+    <!-- SEO + link preview (WhatsApp / LinkedIn / Facebook / X) -->
+    <meta name="description" content="Short-form video editor for tech brands, clinics & businesses. Reels that hit millions of views — clients in USA, UAE, Saudi, Iraq & Egypt.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ziiad Zakariia — Video Editor & AI Content Creator">
+    <meta property="og:description" content="Short-form video editor for tech brands, clinics & businesses. Reels that hit millions of views — clients in USA, UAE, Saudi, Iraq & Egypt.">
+    <meta property="og:image" content="https://i.ibb.co/B5rw5RpM/Picsart-24-09-05-06-28-38-296.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ziiad Zakariia — Video Editor & AI Content Creator">
+    <meta name="twitter:description" content="Short-form video editor for tech brands, clinics & businesses. Reels that hit millions of views.">
+    <meta name="twitter:image" content="https://i.ibb.co/B5rw5RpM/Picsart-24-09-05-06-28-38-296.jpg">
+
     <link rel="icon" href="https://i.ibb.co/B5rw5RpM/Picsart-24-09-05-06-28-38-296.jpg" type="image/jpeg">
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg: #fffaf5;
@@ -33,20 +45,20 @@
             --maxw: 1200px;
         }
 
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        
+
         html, body {
             height: 100%;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             color: var(--text);
-            background: linear-gradient(180deg, 
-                #ffe8d6 0%, 
-                #fff4e8 15%, 
-                #fffaf5 40%, 
+            background: linear-gradient(180deg,
+                #ffe8d6 0%,
+                #fff4e8 15%,
+                #fffaf5 40%,
                 #ffffff 70%,
                 #fffaf5 100%);
             background-attachment: fixed;
@@ -189,6 +201,54 @@
 
         .nav-btn-dark:hover .arrow {
             transform: translate(2px, -2px);
+        }
+
+        /* MOBILE MENU */
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            font-size: 16px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mobile-menu {
+            display: none;
+            margin-top: 8px;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 8px;
+            flex-direction: column;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .mobile-menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(255, 87, 34, 0.06);
+            color: var(--accent);
         }
 
         /* HERO SECTION */
@@ -385,11 +445,70 @@
             animation-play-state: paused;
         }
 
-        /* التعديل: شلنا pointer-events: none عشان الفيديو يشتغل */
         .preview-card iframe {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             border: 0;
+        }
+
+        /* LIGHT YOUTUBE PLAYER: thumbnail first, real player loads on click */
+        .yt-lite {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            padding: 0;
+            background: #000;
+            cursor: pointer;
+            display: block;
+        }
+
+        .yt-lite img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease, opacity 0.3s ease;
+            opacity: 0.92;
+        }
+
+        .yt-lite:hover img {
+            transform: scale(1.04);
+            opacity: 1;
+        }
+
+        .yt-lite .play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(15, 15, 15, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            padding-left: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .yt-lite:hover .play {
+            background: var(--accent);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .yt-lite:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: -3px;
         }
 
         /* INTRO VIDEO SECTION */
@@ -561,6 +680,7 @@
             max-width: var(--maxw);
             margin: 80px auto 20px;
             padding: 0 20px;
+            scroll-margin-top: 100px;
         }
 
         .controls {
@@ -791,6 +911,12 @@
             line-height: 1.5;
         }
 
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
         .video-type-badge {
             display: inline-flex;
             align-items: center;
@@ -805,6 +931,23 @@
 
         .video-type-badge i {
             font-size: 10px;
+        }
+
+        .views-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--dark);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .views-badge i {
+            font-size: 11px;
+            color: var(--accent-light);
         }
 
         /* AI TOOLS SECTION */
@@ -871,6 +1014,7 @@
             grid-template-columns: 1.2fr 1fr;
             gap: 60px;
             align-items: start;
+            scroll-margin-top: 100px;
         }
 
         .about h3 {
@@ -1058,17 +1202,17 @@
             .hero h1 {
                 font-size: 56px;
             }
-            
+
             .hero {
                 padding: 60px 40px 40px;
             }
-            
+
             .about {
                 grid-template-columns: 1fr;
                 gap: 40px;
                 padding: 40px 32px;
             }
-            
+
             .hero-preview {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -1086,6 +1230,10 @@
 
             .nav-center {
                 display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
             }
 
             .logo-title {
@@ -1123,11 +1271,16 @@
                 justify-content: center;
             }
 
-            /* التعديل: الموبايل هيظهر 4 كروت في صفين */
             .hero-preview {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 12px;
                 margin-top: 40px;
+            }
+
+            .yt-lite .play {
+                width: 52px;
+                height: 52px;
+                font-size: 18px;
             }
 
             .section-header h2 {
@@ -1213,15 +1366,17 @@
                 font-size: 26px;
             }
 
-            /* التعديل: شلنا إخفاء الكروت */
             .hero-preview {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            /* .preview-card:nth-child(3),
-            .preview-card:nth-child(4) {
+            .nav-btn-dark .btn-text-long {
                 display: none;
-            } */
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .preview-card { animation: none; }
         }
     </style>
 </head>
@@ -1236,17 +1391,28 @@
                 </div>
                 <div class="logo-title">Ziiad Zakariia</div>
             </div>
-            <div class="nav-center">
+            <nav class="nav-center">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#work" class="nav-link">Work</a>
                 <a href="#services" class="nav-link">Services</a>
-            </div>
+                <a href="#approach" class="nav-link">Approach</a>
+            </nav>
             <div class="nav-right">
                 <a href="https://wa.me/201222127636" target="_blank" class="nav-btn-dark">
-                    Book A Free Call <i class="fas fa-arrow-up arrow"></i>
+                    <span>Book <span class="btn-text-long">A Free </span>Call</span> <i class="fas fa-arrow-up arrow"></i>
                 </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
         </header>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#approach">Approach</a>
+            <a href="#about">About</a>
+            <a href="https://wa.me/201222127636" target="_blank">Contact on WhatsApp</a>
+        </nav>
     </div>
 
     <!-- HERO SECTION -->
@@ -1256,17 +1422,17 @@
                 <span class="dot"></span>
                 Videos That Drive Results
             </div>
-            
+
             <h1>
                 Video Editor that makes your<br>
                 <span class="accent-serif">videos & reels</span> go viral 🎬
             </h1>
-            
+
             <p class="subtitle">
-                Mid-Level Video Editor with 3+ years of experience worldwide. 
+                Mid-Level Video Editor with 3+ years of experience worldwide.
                 Creating cinematic content for Medical, Business, Automotive, Tech & Fitness industries.
             </p>
-            
+
             <div class="hero-actions">
                 <a href="https://wa.me/201222127636" target="_blank" class="btn-dark">
                     Book A Free Call <i class="fas fa-arrow-up arrow"></i>
@@ -1275,21 +1441,13 @@
                     View My Works
                 </a>
             </div>
-            
-            <!-- 4 Preview Videos -->
+
+            <!-- 4 Preview Videos (load on click) -->
             <div class="hero-preview">
-                <div class="preview-card">
-                    <iframe src="https://www.youtube.com/embed/n1TD3oQ3w6A" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="preview-card">
-                    <iframe src="https://www.youtube.com/embed/nrMSSTsaBNg" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="preview-card">
-                    <iframe src="https://www.youtube.com/embed/iU4IHA8dwns" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="preview-card">
-                    <iframe src="https://www.youtube.com/embed/ltSn2qwkBBc" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
+                <div class="preview-card" data-yt="n1TD3oQ3w6A" data-title="Sony PS5"></div>
+                <div class="preview-card" data-yt="nrMSSTsaBNg" data-title="Nintendo Switch"></div>
+                <div class="preview-card" data-yt="iU4IHA8dwns" data-title="Samsung Galaxy S26 Ultra"></div>
+                <div class="preview-card" data-yt="ltSn2qwkBBc" data-title="DJI Osmo Pocket 3"></div>
             </div>
         </div>
     </section>
@@ -1301,13 +1459,7 @@
                 <h2><i class="fas fa-play-circle"></i> Intro Video</h2>
                 <div class="intro-badge">Featured</div>
             </div>
-            <div class="intro-video-wrapper">
-                <iframe src="https://www.youtube.com/embed/G2c1vJ7V4tM" 
-                        title="Ziiad Zakariia - Introduction" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                </iframe>
-            </div>
+            <div class="intro-video-wrapper" data-yt="G2c1vJ7V4tM" data-title="Ziiad Zakariia - Introduction"></div>
         </div>
     </section>
 
@@ -1342,6 +1494,37 @@
         </div>
     </section>
 
+    <!-- APPROACH SECTION -->
+    <section class="services-section" id="approach">
+        <div class="section-header">
+            <span class="section-label">How I Edit</span>
+            <h2>Every cut has a <span class="accent-serif">reason</span></h2>
+            <p>I don't just stack transitions and effects. Every cut, B-roll and sound is there to keep the viewer watching.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-scissors"></i></div>
+                <h3>Cuts With Purpose</h3>
+                <p>I know why each cut is there: to land a point, build tension or reset attention before the viewer gets bored.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>B-Roll That Tells</h3>
+                <p>B-roll that shows what the words say. It adds meaning to the story instead of filling the timeline.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-headphones"></i></div>
+                <h3>Sound Design</h3>
+                <p>Whooshes, hits, risers and music that follow the edit, so the video feels as good as it looks.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-wave-square"></i></div>
+                <h3>Rhythm & Retention</h3>
+                <p>Pacing that holds attention in 30-second reels and in long-form videos alike, with visuals that never get dull.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- FILTER CONTROLS -->
     <div class="controls-wrapper" id="work">
         <div class="controls">
@@ -1355,7 +1538,7 @@
 
     <!-- PROJECTS SECTIONS -->
     <main id="content-area">
-        
+
         <!-- TECH SECTION - FIRST -->
         <section class="section active" data-category="Tech" id="tech-section">
             <div class="country-block" data-country="USA">
@@ -1365,6 +1548,15 @@
                     <span class="count"></span>
                 </div>
                 <div class="videos-grid" id="tech-usa"></div>
+            </div>
+
+            <div class="country-block" data-country="Egypt">
+                <div class="country-header">
+                    <span class="flag">🇪🇬</span>
+                    <h3>Egypt</h3>
+                    <span class="count"></span>
+                </div>
+                <div class="videos-grid" id="tech-egypt"></div>
             </div>
         </section>
 
@@ -1378,7 +1570,7 @@
                 </div>
                 <div class="videos-grid" id="medical-egypt"></div>
             </div>
-            
+
             <div class="country-block" data-country="Iraq">
                 <div class="country-header">
                     <span class="flag">🇮🇶</span>
@@ -1387,7 +1579,7 @@
                 </div>
                 <div class="videos-grid" id="medical-iraq"></div>
             </div>
-            
+
             <div class="country-block" data-country="UAE">
                 <div class="country-header">
                     <span class="flag">🇦🇪</span>
@@ -1408,7 +1600,7 @@
                 </div>
                 <div class="videos-grid" id="business-uae"></div>
             </div>
-            
+
             <div class="country-block" data-country="Saudi">
                 <div class="country-header">
                     <span class="flag">🇸🇦</span>
@@ -1431,18 +1623,6 @@
             </div>
         </section>
 
-        <!-- GYM SECTION -->
-        <section class="section" data-category="Gym" id="gym-section">
-            <div class="country-block" data-country="Iraq">
-                <div class="country-header">
-                    <span class="flag">🇮🇶</span>
-                    <h3>Iraq</h3>
-                    <span class="count"></span>
-                </div>
-                <div class="videos-grid" id="gym-iraq"></div>
-            </div>
-        </section>
-
     </main>
 
     <!-- AI TOOLS SECTION -->
@@ -1450,20 +1630,36 @@
         <div class="section-header">
             <span class="section-label">My Toolbox</span>
             <h2>AI Tools I <span class="accent-serif">use</span></h2>
-            <p>Integrating artificial intelligence to enhance creativity and production efficiency</p>
+            <p>Not just Premiere and After Effects. I test every new AI model the week it drops, on Higgsfield and beyond, and bring the best ones into my edits.</p>
         </div>
         <div class="ai-tools-grid">
+            <div class="ai-tool">
+                <svg class="claude-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <g fill="#D97757">
+                        <rect x="11" y="1.5" width="2" height="21" rx="1"/>
+                        <rect x="11" y="1.5" width="2" height="21" rx="1" transform="rotate(45 12 12)"/>
+                        <rect x="11" y="1.5" width="2" height="21" rx="1" transform="rotate(90 12 12)"/>
+                        <rect x="11" y="1.5" width="2" height="21" rx="1" transform="rotate(135 12 12)"/>
+                        <rect x="11" y="3.5" width="2" height="17" rx="1" transform="rotate(22.5 12 12)"/>
+                        <rect x="11" y="3.5" width="2" height="17" rx="1" transform="rotate(67.5 12 12)"/>
+                        <rect x="11" y="3.5" width="2" height="17" rx="1" transform="rotate(112.5 12 12)"/>
+                        <rect x="11" y="3.5" width="2" height="17" rx="1" transform="rotate(157.5 12 12)"/>
+                    </g>
+                </svg>
+                Claude Code
+            </div>
             <div class="ai-tool"><i class="fas fa-wand-magic-sparkles"></i> Higgsfield</div>
             <div class="ai-tool"><i class="fas fa-video"></i> Seedance</div>
             <div class="ai-tool"><i class="fas fa-photo-film"></i> Kling AI</div>
             <div class="ai-tool"><i class="fas fa-comments"></i> DeepSeek</div>
             <div class="ai-tool"><i class="fas fa-paint-brush"></i> Freepik AI</div>
             <div class="ai-tool"><i class="fas fa-cube"></i> Envato AI</div>
-            <div class="ai-tool"><i class="fas fa-meta"></i> Meta AI</div>
+            <div class="ai-tool"><i class="fab fa-meta"></i> Meta AI</div>
             <div class="ai-tool"><i class="fas fa-microphone"></i> ElevenLabs</div>
             <div class="ai-tool"><i class="fas fa-wave-square"></i> Auphonic</div>
             <div class="ai-tool"><i class="fas fa-music"></i> Suno AI</div>
             <div class="ai-tool"><i class="fas fa-scissors"></i> CapCut AI</div>
+            <div class="ai-tool"><i class="fas fa-flask"></i> Every new model</div>
         </div>
     </section>
 
@@ -1472,14 +1668,19 @@
         <div>
             <h3>Hi, I'm <span class="accent-serif">Ziiad</span> 👋</h3>
             <p>
-                A <strong>Mid-Level Video Editor</strong> with over 3 years of professional experience in video production and post-production. 
+                A <strong>Mid-Level Video Editor</strong> with over 3 years of professional experience in video production and post-production.
                 I specialize in creating engaging content that tells compelling stories through cinematic visuals and precise editing techniques.
             </p>
             <p>
-                I'm passionate about integrating <strong>AI tools</strong> into my workflow to enhance creativity and efficiency. 
-                I'm always eager to learn new technologies and adapt to the latest trends in video editing.
+                I don't just add transitions and effects. I know why every cut, every B-roll and every sound is there,
+                and I build rhythm that keeps viewers watching, in short-form reels and long-form videos alike.
             </p>
-            
+            <p>
+                Beyond Premiere and After Effects, I bring <strong>AI</strong> into my work every day: I test new AI models as soon as they launch
+                on Higgsfield and other platforms, and I use <strong>Claude Code</strong> to speed up my workflow.
+                I'm always learning, and I'm ready for bigger projects.
+            </p>
+
             <h4>Professional Skills</h4>
             <div class="soft-list">
                 <div class="soft-item">Adobe Premiere Pro Expert</div>
@@ -1490,7 +1691,7 @@
                 <div class="soft-item">Creative Storytelling</div>
             </div>
         </div>
-        
+
         <div>
             <h4>Why Work With Me?</h4>
             <ul style="color: var(--muted); margin: 16px 0 0; line-height: 1.9; padding-left: 20px; font-size: 15px;">
@@ -1501,7 +1702,7 @@
                 <li>Adaptable to any style</li>
                 <li>Professional communication</li>
             </ul>
-            
+
             <h4 style="margin-top: 32px;">Get In Touch</h4>
             <div class="contact-list">
                 <a href="https://wa.me/201222127636" target="_blank" class="contact-item">
@@ -1547,31 +1748,42 @@
     <script>
         // ============================
         // PORTFOLIO DATA
+        // To add a video: paste its YouTube link in "url" (any form works:
+        // youtube.com/shorts/ID, youtu.be/ID, youtube.com/watch?v=ID, or /embed/ID).
+        // Optional: views: { yt: "1.2M", ig: "3M" }  and  type: "regular" for wide videos.
         // ============================
         const PORTFOLIO = {
             Tech: {
                 USA: [
-                    { url: "https://www.youtube.com/embed/Sfdx4BhOH4g", title: "Nothing CMF 3 Pro", desc: "Tech product showcase" },
-                    { url: "https://www.youtube.com/embed/nxzevDLVxmY", title: "Dual Speaker", desc: "Audio tech review" },
-                    { url: "https://www.youtube.com/embed/whqVaYIXrpc", title: "Small SSD", desc: "Tech product review" },
-                    { url: "https://www.youtube.com/embed/92pP1tiLzGo", title: "Torras", desc: "Tech accessory showcase" },
-                    { url: "https://www.youtube.com/embed/0WiR4_0vy6s", title: "New Keyboard", desc: "Keyboard review" },
-                    { url: "https://www.youtube.com/embed/QL4rIgbxzH8", title: "Bigme", desc: "Tech product showcase" },
+                    { url: "https://www.youtube.com/embed/whqVaYIXrpc", title: "Small SSD", desc: "Tech product review", views: { ig: "5M" } },
+                    { url: "https://www.youtube.com/embed/Sfdx4BhOH4g", title: "Nothing CMF 3 Pro", desc: "Tech product showcase", views: { ig: "4.2M" } },
+                    { url: "https://www.youtube.com/embed/nxzevDLVxmY", title: "Dual Speaker", desc: "Audio tech review", views: { ig: "582K" } },
+                    { url: "https://www.youtube.com/embed/0WiR4_0vy6s", title: "New Keyboard", desc: "Keyboard review", views: { ig: "533K" } },
+                    { url: "https://www.youtube.com/embed/n1TD3oQ3w6A", title: "Sony PS5", desc: "Featured tech content", views: { ig: "400K" } },
+                    { url: "https://www.youtube.com/embed/yuXCFsZHgVc", title: "Pocket Camera", desc: "Camera product review", views: { ig: "247K" } },
+                    { url: "https://www.youtube.com/embed/JmtBTHI3v2k", title: "Time Gate", desc: "Tech innovation showcase", views: { ig: "188K" } },
+                    { url: "https://www.youtube.com/embed/QL4rIgbxzH8", title: "Bigme", desc: "Tech product showcase", views: { ig: "140K" } },
+                    { url: "https://www.youtube.com/embed/ztYutR5ROVs", title: "Transparent Speaker", desc: "Audio tech showcase", views: { ig: "30K" } },
+                    { url: "https://www.youtube.com/embed/nrMSSTsaBNg", title: "Nintendo Switch", desc: "Featured product review", views: { ig: "30K" } },
+                    { url: "https://www.youtube.com/embed/RIPtVctE52M", title: "Train Toy", desc: "Toy tech review", views: { ig: "20K" } },
+                    { url: "https://www.youtube.com/embed/92pP1tiLzGo", title: "Torras", desc: "Tech accessory showcase", views: { ig: "14K" } },
+                    { url: "https://www.youtube.com/embed/iU4IHA8dwns", title: "Samsung Galaxy S26 Ultra", desc: "Featured product feature", views: { ig: "12K" } },
+                    { url: "https://www.youtube.com/embed/ltSn2qwkBBc", title: "DJI Osmo Pocket 3", desc: "Featured product highlight", views: { ig: "11K" } },
                     { url: "https://www.youtube.com/embed/3kNiGPlNVDU", title: "HP Speaker", desc: "Speaker review" },
-                    { url: "https://www.youtube.com/embed/yuXCFsZHgVc", title: "Pocket Camera", desc: "Camera product review" },
-                    { url: "https://www.youtube.com/embed/JmtBTHI3v2k", title: "Time Gate", desc: "Tech innovation showcase" },
                     { url: "https://www.youtube.com/embed/ICNLLu71e-E", title: "Dump Trucks", desc: "Toy tech showcase" },
-                    { url: "https://www.youtube.com/embed/RIPtVctE52M", title: "Train Toy", desc: "Toy tech review" },
                     { url: "https://www.youtube.com/embed/cg7eSAdO4kI", title: "Display Monitor", desc: "Monitor product review" },
                     { url: "https://www.youtube.com/embed/J9RotggLKuo", title: "Stand", desc: "Tech accessory showcase" },
                     { url: "https://www.youtube.com/embed/nseLT2EUFtI", title: "Retro CD", desc: "Retro tech showcase" },
-                    { url: "https://www.youtube.com/embed/AkxTgCitdfE", title: "Charger Robot", desc: "Tech gadget review" },
-                    { url: "https://www.youtube.com/embed/ztYutR5ROVs", title: "Transparent Speaker", desc: "Audio tech showcase" },
-                    // الـ 4 فيديوهات المقدمة مضافة في نهاية القائمة
-                    { url: "https://www.youtube.com/embed/n1TD3oQ3w6A", title: "Sony PS5", desc: "Featured tech content" },
-                    { url: "https://www.youtube.com/embed/nrMSSTsaBNg", title: "Nintendo Switch", desc: "Featured product review" },
-                    { url: "https://www.youtube.com/embed/iU4IHA8dwns", title: "Samsung Galaxy S26 Ultra", desc: "Featured product feature" },
-                    { url: "https://www.youtube.com/embed/ltSn2qwkBBc", title: "DJI Osmo Pocket 3", desc: "Featured product highlight" }
+                    { url: "https://www.youtube.com/embed/AkxTgCitdfE", title: "Charger Robot", desc: "Tech gadget review" }
+                ],
+                Egypt: [
+                    { url: "https://youtube.com/shorts/oNhgnsKYkrM", title: "When Your Hard Drive Dies", desc: "Mohab Tech • Egyptian Arabic tech reel", views: { yt: "552K", ig: "3M" } },
+                    { url: "https://youtube.com/shorts/_EU_g0--Dz0", title: "Prank Your Annoying Friend", desc: "Mohab Tech • Egyptian Arabic tech reel", views: { yt: "1.2M", ig: "1.5M" } },
+                    { url: "https://youtube.com/shorts/KEw5wz3AnyI", title: "Nobody Will Know Your Phone Password", desc: "Mohab Tech • Egyptian Arabic tech tip", views: { yt: "726K", ig: "775K" } },
+                    { url: "https://youtube.com/shorts/GjbyTTY0S8A", title: "Fix a Slow PC For Good", desc: "Mohab Tech • Egyptian Arabic tech tip", views: { yt: "330K", ig: "920K" } },
+                    { url: "https://youtube.com/shorts/MS-k94BwIHY", title: "Flip Your Desktop Look 180°", desc: "Mohab Tech • Desktop setup reel", views: { yt: "127K", ig: "857K" } },
+                    { url: "https://youtube.com/shorts/VWshzK0bth4", title: "The Website That Fixes Any Problem", desc: "Mohab Tech • Egyptian Arabic tech tip", views: { yt: "216K", ig: "64K" } },
+                    { url: "https://youtube.com/shorts/F3a3MHUmHuA", title: "A Day in the Loudest Place on Earth", desc: "Mohab Tech • Storytelling tech vlog", views: { yt: "66K", ig: "78K" } }
                 ]
             },
             Medical: {
@@ -1596,7 +1808,6 @@
             Business: {
                 UAE: [
                     { url: "https://www.youtube.com/embed/eMImc6bW1DE", title: "Business Ad", desc: "Corporate advertisement" },
-                    { url: "https://www.youtube.com/embed/lcwwIbKpIuk", title: "Business Promotion", desc: "Company promotion" },
                     { url: "https://www.youtube.com/embed/ePVk4qfDrag", title: "Real Estate Ad", desc: "Real estate commercial", type: "regular" }
                 ],
                 Saudi: [
@@ -1609,13 +1820,72 @@
                     { url: "https://www.youtube.com/embed/vqI-dpFCZ-8", title: "Car Showcase", desc: "Automotive showcase" },
                     { url: "https://www.youtube.com/embed/EoMUC8pLs20", title: "Luxury Cars", desc: "Luxury automotive content" }
                 ]
-            },
-            Gym: {
-                Iraq: [
-                    { url: "https://www.youtube.com/embed/xicYUzb1Cok", title: "Gym Promotion", desc: "Fitness center promotion" }
-                ]
             }
         };
+
+        // ============================
+        // LIGHT YOUTUBE PLAYER
+        // Shows only the thumbnail; the real YouTube player loads when clicked.
+        // ============================
+        function getYouTubeId(url) {
+            const m = String(url).match(/(?:embed\/|shorts\/|youtu\.be\/|[?&]v=)([A-Za-z0-9_-]{11})/);
+            return m ? m[1] : String(url);
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function mountLitePlayer(container, id, title) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'yt-lite';
+            btn.setAttribute('aria-label', 'Play video: ' + title);
+            btn.innerHTML = `
+                <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
+                <span class="play"><i class="fas fa-play"></i></span>
+            `;
+            btn.addEventListener('click', () => {
+                pauseAllExcept(null);
+                const iframe = document.createElement('iframe');
+                const origin = location.origin.startsWith('http') ? `&origin=${encodeURIComponent(location.origin)}` : '';
+                iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${origin}`;
+                iframe.title = title;
+                iframe.className = 'yt-player';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                iframe.addEventListener('load', () => {
+                    // Ask the player to report its state (playing / paused)
+                    iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: id }), '*');
+                });
+                btn.replaceWith(iframe);
+            });
+            container.appendChild(btn);
+        }
+
+        // ============================
+        // ONE VIDEO AT A TIME
+        // When a video starts playing, every other open video pauses.
+        // ============================
+        function pauseAllExcept(sourceWindow) {
+            document.querySelectorAll('iframe.yt-player').forEach(f => {
+                if (f.contentWindow && f.contentWindow !== sourceWindow) {
+                    f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+                }
+            });
+        }
+
+        window.addEventListener('message', (e) => {
+            if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+            let data;
+            try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+            if (!data) return;
+            const playing =
+                (data.event === 'onStateChange' && data.info === 1) ||
+                (data.event === 'infoDelivery' && data.info && data.info.playerState === 1);
+            if (playing) pauseAllExcept(e.source);
+        });
 
         // ============================
         // RENDER VIDEO CARD
@@ -1625,22 +1895,30 @@
             div.className = 'card';
             const isShort = video.type !== 'regular';
             const aspectClass = isShort ? '' : 'regular';
-            
+
+            // Views show only when the video hit 1M+ on at least one platform;
+            // then both YouTube and Instagram numbers are shown.
+            const isMillion = (v) => /^[\d.]+M$/i.test(String(v || '').trim());
+            const showViews = isMillion(video.views?.yt) || isMillion(video.views?.ig);
+            let viewsHtml = '';
+            if (showViews && video.views?.yt) viewsHtml += `<span class="views-badge"><i class="fab fa-youtube"></i> ${video.views.yt} views</span>`;
+            if (showViews && video.views?.ig) viewsHtml += `<span class="views-badge"><i class="fab fa-instagram"></i> ${video.views.ig} views</span>`;
+
             div.innerHTML = `
-                <div class="video-container ${aspectClass}">
-                    <iframe src="${video.url}" title="${video.title}" loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen></iframe>
-                </div>
+                <div class="video-container ${aspectClass}"></div>
                 <div class="meta">
-                    <h4>${video.title}</h4>
-                    <p>${video.desc}</p>
-                    <div class="video-type-badge">
-                        <i class="fab fa-youtube"></i>
-                        ${isShort ? 'YouTube Short' : 'Full Video'}
+                    <h4>${escapeHtml(video.title)}</h4>
+                    <p>${escapeHtml(video.desc)}</p>
+                    <div class="badges">
+                        ${viewsHtml}
+                        <span class="video-type-badge">
+                            <i class="fab fa-youtube"></i>
+                            ${isShort ? 'YouTube Short' : 'Full Video'}
+                        </span>
                     </div>
                 </div>
             `;
+            mountLitePlayer(div.querySelector('.video-container'), getYouTubeId(video.url), video.title);
             return div;
         }
 
@@ -1650,23 +1928,23 @@
         function populateVideos() {
             const gridMap = {
                 'tech-usa': PORTFOLIO.Tech.USA,
+                'tech-egypt': PORTFOLIO.Tech.Egypt,
                 'medical-egypt': PORTFOLIO.Medical.Egypt,
                 'medical-iraq': PORTFOLIO.Medical.Iraq,
                 'medical-uae': PORTFOLIO.Medical.UAE,
                 'business-uae': PORTFOLIO.Business.UAE,
                 'business-saudi': PORTFOLIO.Business.Saudi,
-                'cars-uae': PORTFOLIO.Cars.UAE,
-                'gym-iraq': PORTFOLIO.Gym.Iraq
+                'cars-uae': PORTFOLIO.Cars.UAE
             };
 
             Object.keys(gridMap).forEach(id => {
                 const container = document.getElementById(id);
-                if (!container) return;
+                if (!container || !gridMap[id]) return;
                 container.innerHTML = '';
                 gridMap[id].forEach(video => {
                     container.appendChild(createVideoCard(video));
                 });
-                
+
                 const countBadge = container.parentElement.querySelector('.count');
                 if (countBadge) {
                     countBadge.textContent = `${gridMap[id].length} videos`;
@@ -1729,25 +2007,25 @@
         function buildCountries() {
             const countriesContainer = document.getElementById('countries');
             countriesContainer.innerHTML = '';
-            
+
             const countries = ['All', ...Object.keys(PORTFOLIO[activeCategory] || {})];
-            
+
             countries.forEach(country => {
                 const button = document.createElement('button');
                 button.className = 'country-btn' + (country === activeCountry ? ' active' : '');
                 button.dataset.country = country;
-                
+
                 const flag = country === 'All' ? '' : countryFlags[country] || '';
                 const count = getCountryCount(country);
-                
+
                 button.innerHTML = `${flag} ${country} <span class="country-count">${count}</span>`;
-                
+
                 button.onclick = () => {
                     activeCountry = country;
                     buildCountries();
                     filterView();
                 };
-                
+
                 countriesContainer.appendChild(button);
             });
         }
@@ -1757,17 +2035,17 @@
                 const category = section.getAttribute('data-category');
                 section.classList.toggle('active', category === activeCategory);
             });
-            
+
             document.querySelectorAll('.country-block').forEach(block => {
                 const country = block.getAttribute('data-country');
                 const parentSection = block.closest('.section');
                 const sectionCategory = parentSection?.getAttribute('data-category');
-                
+
                 if (sectionCategory !== activeCategory) {
                     block.style.display = 'none';
                     return;
                 }
-                
+
                 if (activeCountry === 'All' || country === activeCountry) {
                     block.style.display = 'block';
                 } else {
@@ -1777,14 +2055,45 @@
         }
 
         // ============================
+        // MOBILE MENU
+        // ============================
+        function setupMobileMenu() {
+            const toggle = document.getElementById('menuToggle');
+            const menu = document.getElementById('mobileMenu');
+            const icon = toggle.querySelector('i');
+
+            const setOpen = (open) => {
+                menu.classList.toggle('open', open);
+                toggle.setAttribute('aria-expanded', open);
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                icon.className = open ? 'fas fa-xmark' : 'fas fa-bars';
+            };
+
+            toggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setOpen(!menu.classList.contains('open'));
+            });
+            menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+            document.addEventListener('click', (e) => {
+                if (!menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+            });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+        }
+
+        // ============================
         // INITIALIZATION
         // ============================
         document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('[data-yt]').forEach(el => {
+                mountLitePlayer(el, el.dataset.yt, el.dataset.title || 'Video');
+            });
+
             populateVideos();
             buildTabs();
             buildCountries();
             filterView();
-            
+            setupMobileMenu();
+
             const navbar = document.getElementById('navbar');
             window.addEventListener('scroll', () => {
                 navbar.classList.toggle('scrolled', window.scrollY > 50);
